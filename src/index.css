@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-slate-900;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-emerald-500 ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-emerald-600 text-white hover:bg-emerald-700;
+  }
+  .btn-outline {
+    @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100;
+  }
+  .btn-danger {
+    @apply btn border border-rose-200 bg-white text-rose-700 hover:bg-rose-50;
+  }
+  .field {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-900
+      placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20;
+  }
+  .field-warn {
+    @apply border-amber-400 bg-amber-50 focus:border-amber-500 focus:ring-amber-500/20;
+  }
+  .label {
+    @apply mb-1 block text-[11px] font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition;
+  }
+  .section-title {
+    @apply text-sm font-semibold text-slate-900;
+  }
+}
+
+/* ---------- SVG illustration motion ---------- */
+@keyframes vs-ring {
+  0% { transform: scale(0.85); opacity: 0.45; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes vs-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes vs-dash {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes vs-pop {
+  0%, 12% { transform: scale(0); opacity: 0; }
+  26%, 86% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+@keyframes vs-tilt {
+  0%, 100% { transform: rotate(var(--tilt, 0deg)); }
+  50% { transform: rotate(calc(var(--tilt, 0deg) * 0.45)); }
+}
+@keyframes vs-drop {
+  0% { transform: translateY(-9px); opacity: 0; }
+  30%, 80% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes vs-leave {
+  0%, 25% { transform: translate(0, 9px); opacity: 0; }
+  45% { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(11px, -5px); opacity: 0; }
+}
+
+.vs-ring, .vs-float, .vs-pop, .vs-drop, .vs-leave {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.vs-ring { animation: vs-ring 2.4s ease-out infinite; }
+.vs-float { animation: vs-float 3.6s ease-in-out infinite; }
+.vs-dash { animation: vs-dash 1.2s linear infinite; }
+.vs-pop { animation: vs-pop 3.4s ease-in-out infinite; }
+.vs-tilt { animation: vs-tilt 3.2s ease-in-out infinite; }
+.vs-drop { animation: vs-drop 2.8s ease-out infinite; }
+.vs-leave { animation: vs-leave 2.8s ease-in infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vs-ring, .vs-float, .vs-dash, .vs-pop, .vs-drop, .vs-leave {
+    animation: none !important;
+  }
+  .vs-tilt {
+    animation: none !important;
+    transform: rotate(var(--tilt, 0deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
